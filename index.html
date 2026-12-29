@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBE - OFFLINE AI</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0A0A0A;color:white;display:flex;flex-direction:column;height:100dvh}
+header{padding:16px;text-align:center;border-bottom:1px solid #333}
+.orbe{width:54px;height:54px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E9D5FF,#A855F7 55%,#581C87);box-shadow:0 0 28px #A855F7}
+h1{margin:8px 0 0;letter-spacing:4px}
+.sub{color:#C084FC;font-size:12px;letter-spacing:3px}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.user{align-self:flex-end;background:#7C3AED}
+.ai{align-self:flex-start;background:#1F1F23;border:1px solid #333}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid #333;background:#0A0A0A}
+input{flex:1;padding:14px;border-radius:999px;border:1px solid #444;background:#17171A;color:white;font-size:16px;outline:none}
+button{padding:0 20px;border:0;border-radius:999px;background:#A855F7;color:white;font-weight:bold;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<div class="orbe"></div>
+<h1>ORBE</h1>
+<div class="sub">OFFLINE AI</div>
+</header>
+<div id="chat">
+<div class="msg ai">Hola, soy ORBE. Pregúntame lo que sea de la escuela y te lo enseño paso a paso.</div>
+</div>
+<form id="form">
+<input id="input" placeholder="Escribe tu pregunta..." autocomplete="off">
+<button>Enviar</button>
+</form>
+<script>
+const chat=document.getElementById('chat');
+const form=document.getElementById('form');
+const input=document.getElementById('input');
+let historial=[];
+function agregar(texto,clase){
+  const d=document.createElement('div');
+  d.className='msg '+clase;
+  d.textContent=texto;
+  chat.appendChild(d);
+  chat.scrollTop=chat.scrollHeight;
+  return d;
+}
+form.onsubmit=async(e)=>{
+  e.preventDefault();
+  const pregunta=input.value.trim();
+  if(!pregunta)return;
+  input.value='';
+  agregar(pregunta,'user');
+  historial.push({role:'user',content:pregunta});
+  const pensando=agregar('ORBE está pensando...','ai');
+  try{
+    const mensajes=[
+      {role:'system',content:'Eres ORBE, una IA para estudiantes de primaria, secundaria y prepa en México. Responde siempre en español de México, claro y paso a paso, como un maestro paciente. Responde cualquier pregunta de cualquier materia. Nunca cambies de tema, nunca simplifiques palabras con símbolos, conserva acentos y la ñ. Si es mate o física, plantea la fórmula, sustituye datos y da el resultado con unidades. Si no sabes algo, dilo claro sin inventar.'},
+      ...historial
+    ];
+    const r=await fetch('https://text.pollinations.ai/openai',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'openai',messages:mensajes})
+    });
+    const data=await r.json();
+    const respuesta=data.choices[0].message.content;
+    pensando.textContent=respuesta;
+    historial.push({role:'assistant',content:respuesta});
+  }catch(err){
+    pensando.textContent='Uy, falló el internet un momento. Inténtalo otra vez.';
+  }
+  chat.scrollTop=chat.scrollHeight;
+};
+</script>
+</body>
+</html>
