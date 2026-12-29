@@ -1,0 +1,17 @@
+{
+  "name": "ORBE",
+  "short_name": "ORBE",
+  "description": "Tu mundo en otra órbita",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a0a12",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "IMG-20261228-WA0050.webp",
+      "sizes": "1024x1024",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
