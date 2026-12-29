@@ -1,5 +1,5 @@
-const CACHE = 'orbe-v1';
-const ARCHIVOS = ['./', './index.html', './manifest.json'];
+const CACHE = 'orbe-v2';
+const ARCHIVOS = ['./', './index.html', './cerebro.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)));
