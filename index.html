@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORBE - OFFLINE AI</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#0A0A0A;color:white;display:flex;flex-direction:column;height:100dvh}
@@ -66,7 +70,8 @@ form.onsubmit=async(e)=>{
     });
     const data=await r.json();
     const respuesta=data.choices[0].message.content;
-    pensando.textContent=respuesta;
+    pensando.innerHTML=marked.parse(respuesta);
+renderMathInElement(pensando,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});
     historial.push({role:'assistant',content:respuesta});
   }catch(err){
     pensando.textContent='Uy, falló el internet un momento. Inténtalo otra vez.';
