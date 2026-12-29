@@ -83,10 +83,11 @@ form.onsubmit=async(e)=>{
 renderMathInElement(pensando,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});
     historial.push({role:'assistant',content:respuesta});
   }catch(err){
-    pensando.textContent='Uy, falló el internet un momento. Inténtalo otra vez.';
+    pensando.textContent=(window.ORBE_CEREBRO&&ORBE_CEREBRO(pregunta))||'Sin internet y eso aún no lo sé offline. Conéctate y te lo resuelvo.';
   }
   chat.scrollTop=chat.scrollHeight;
 };
 </script>
+  <script src="cerebro.js"></script>
 </body>
 </html>
