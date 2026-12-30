@@ -83,7 +83,7 @@ form.onsubmit=async(e)=>{
 renderMathInElement(pensando,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]});
     historial.push({role:'assistant',content:respuesta});
   }catch(err){
-    pensando.textContent=(window.ORBE_CEREBRO&&ORBE_CEREBRO(pregunta))||'Sin internet y eso aún no lo sé offline. Conéctate y te lo resuelvo.';
+    pensando.textContent='Cerebro: '+(typeof window.ORBE_CEREBRO)+' | '+((window.ORBE_CEREBRO&&ORBE_CEREBRO(pregunta))||'sin respuesta');
   }
   chat.scrollTop=chat.scrollHeight;
 };
